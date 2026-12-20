@@ -1,0 +1,15 @@
+{
+  "name": "flowops-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FlowOps - Internal Workflow Automation for Small Teams (MERN Stack)",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "seed": "npm --prefix server run seed",
+    "seed:reset": "npm --prefix server run seed:reset"
+  }
+}

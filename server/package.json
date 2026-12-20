@@ -1,0 +1,37 @@
+{
+  "name": "flowops-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FlowOps Express + Mongoose backend API and workflow execution engine",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed/seedDemo.js",
+    "seed:reset": "node src/seed/seedDemo.js --reset",
+    "migrate:workflows": "node src/seed/migrateWorkflows.js",
+    "migrate:s3": "node src/seed/migrateAttachmentsToS3.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/s3-request-presigner": "^3.1194.0",
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.8"
+  }
+}

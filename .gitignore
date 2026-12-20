@@ -1,0 +1,30 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Explicit environment files
+/server/.env
+/server/.env.*
+!/server/.env.example
+
+/client/.env
+/client/.env.*
+!/client/.env.example
+
+# Private files and runtime storage
+/server/storage/
+/server/uploads/
+/storage/
+/uploads/
+
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/coverage/
+
+# Logs and temporary AI artifacts
+*.log
+.gemini/
