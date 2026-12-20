@@ -348,7 +348,56 @@ npm run build --prefix client
 
 ## AI Development Tool Usage
 
-Before submitting the project for assessment, populate this section strictly with genuine, verifiable AI tool sessions (Code0 / assistant prompts used during development and review), describing what was requested, what was independently tested/verified, and the final outcome. Do not include placeholder templates or fabricated logs.
+### Code0 — Codebase Analysis and Engineering Investigation
+
+Code0 was used as an AI-assisted codebase exploration and engineering investigation tool. I used it to understand existing application flows, trace implementation across different layers, and investigate potential issues. The sessions below describe the actual work performed with Code0.
+
+#### Activity 1: Codebase Architecture and Leave Request Lifecycle Analysis
+
+**Objective:** Understand the existing MERN application structure and trace how an employee's leave request moves through the system.
+
+**How Code0 helped:**
+- Explored the frontend, backend, models, routes, controllers, and service structure.
+- Identified the main components responsible for leave request creation and processing.
+- Generated an architecture overview showing how the frontend communicates with the backend and database.
+- Traced the leave request lifecycle, including submission and approval-related operations.
+
+**Independent verification:** I used the generated file references to inspect the corresponding source files and understand how the described frontend-to-backend flow is implemented.
+
+**Outcome:** Gained a clearer understanding of the existing architecture and the relationships between the major application components. This was an analysis activity; Code0 did not modify application source files.
+
+#### Activity 2: Graph-Based Workflow Execution and Rejection Handling Investigation
+
+**Objective:** Investigate how FlowOps executes configurable graph-based workflows, particularly approval nodes, conditional branches, rejection paths, and execution resumption.
+
+**How Code0 helped:**
+- Traced workflow execution from trigger nodes through conditions, approvals, actions, and end nodes.
+- Examined execution state persistence, workflow snapshots, pause/resume behaviour, and rejection handling.
+- Investigated how outgoing graph edges are selected when an approval is rejected.
+- Identified a potential gap: rejection handling appeared to rely on edge handles or labels without clearly considering the approval node's `rejectionBehavior` configuration.
+- Generated an engineering plan proposing improvements to rejection branch selection and execution resumption.
+
+**Independent verification:** I inspected the relevant workflow execution logic, particularly `resumeExecution()` and the outgoing-edge selection logic, to understand the potential issue and evaluate the proposed change.
+
+**Outcome:** Produced a focused engineering plan for a possible workflow execution improvement. The plan was submitted for review in Code0, but it was not implemented during this session. No application source files were modified by this activity.
+
+#### Activity 3: Initial AWS S3 Attachment Storage Exploration
+
+**Objective:** Understand how FlowOps handles private request attachments using its local and AWS S3 storage providers.
+
+**How Code0 helped:**
+- Explored the storage service and the local and S3 storage provider implementations.
+- Inspected how request attachments are associated with request records.
+- Examined the configuration and storage-related code paths in the request controller.
+- Helped identify the main files involved in the attachment storage process.
+
+**Independent verification:** The S3 upload and download behaviour was tested separately from this Code0 session, including private object access and short-lived presigned download URLs.
+
+**Outcome:** Gained an initial understanding of the storage-provider architecture and the files involved in attachment handling. This exploration was incomplete and should not be considered a full end-to-end security audit. Code0 did not modify application source files during this activity.
+
+### Other AI-Assisted Development
+
+**Antigravity** was used separately for implementation assistance, debugging, test development, and codebase improvements. Code0 was primarily used for codebase analysis and engineering investigation; implementation and testing work performed with Antigravity is not attributed to Code0.
 
 ---
 
